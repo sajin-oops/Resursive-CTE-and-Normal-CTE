@@ -234,3 +234,32 @@ WHERE employee_salary > manager_salary;
 
 SELECT * FROM employees;
 
+
+
+WITH manager_avg_salary AS(
+	SELECT m.employee_id AS manager_id,
+	m.name AS manager_name,
+	AVG(e.salary) AS avg_employee_salary
+	FROM employees m
+	JOIN employees e
+	ON e.manager_id = m.employee_id
+	GROUP BY m.employee_id,m.name
+)
+SELECT * FROM manager_avg_salary;
+
+
+SELECT * FROM employees;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
